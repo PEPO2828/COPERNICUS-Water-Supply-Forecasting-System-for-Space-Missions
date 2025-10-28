@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COPERNICUS: Space Resource Simulation Framework</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="wrapper">
+        <header class="main-header">
+            <h1>COPERNICUS: Space Resource Simulation Framework</h1>
+        </header>
+
+        <main class="simulation-layout-grid">
+            <section id="simulation-controls-panel" class="simulation-panel">
+                <form id="simulation-form">
+                    <div class="simulation-inputs-grid">
+                        <div class="simulation-input-group">
+                            <label for="mission-duration-input">Mission Duration (days)</label>
+                            <input type="number" id="mission-duration-input" value="365" required>
+                        </div>
+                        <div class="simulation-input-group">
+                            <label for="daily-consumption-input">Daily Consumption (L)</label>
+                            <input type="number" id="daily-consumption-input" value="3.5" step="0.1" required>
+                        </div>
+                        <div class="simulation-input-group">
+                            <label for="recycling-efficiency-input">Recycling Efficiency (%)</label>
+                            <input type="number" id="recycling-efficiency-input" value="92" min="0" max="100" required>
+                        </div>
+                        <div class="simulation-input-group">
+                            <label for="initial-stock-input">Initial Water Stock (L)</label>
+                            <input type="number" id="initial-stock-input" value="1500" required>
+                        </div>
+                    </div>
+                    <div class="simulation-actions-group">
+                        <button type="button" id="run-simulation-button" class="btn btn-primary">Simulate</button>
+                        <button type="button" id="predict-depletion-button" class="btn btn-secondary">Predict Days</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="simulation-results-panel" class="simulation-panel">
+                <h2>Result</h2>
+                <div class="simulation-results-grid">
+                    <div id="system-status-card" class="simulation-result-item">
+                        <span class="label">SYSTEM STATUS</span>
+                        <span id="system-status-value" class="value">PENDING</span>
+                    </div>
+                    <div class="simulation-result-item">
+                        <span class="label">Days until Depletion</span>
+                        <span id="depletion-days-value" class="value">-</span>
+                    </div>
+                    <div class="simulation-result-item">
+                        <span class="label">Net Consumption (L/day)</span>
+                        <span id="net-consumption-value" class="value">-</span>
+                    </div>
+                </div>
+                <div class="astro-ai-log" aria-live="polite">
+                    <p id="astro-ai-log-message">🤖 Awaiting simulation data...</p>
+                </div>
+                <div class="chart-display-container">
+                    <h2>Water Stock Projection</h2>
+                    <div class="chart-canvas-wrapper">
+                        <canvas id="water-stock-chart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer class="main-footer">
+            Creado por <a href="#">Pepo</a>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+    <script src="src/app.js" type="module"></script>
+</body>
+</html>
